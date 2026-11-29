@@ -17,6 +17,9 @@
 #include <vector>
 
 #ifdef _WIN32
+#ifndef NOMINMAX
+#define NOMINMAX
+#endif
 #include <windows.h>
 #endif
 
@@ -39,7 +42,7 @@ using Centavos = long long;
 // Teto de sanidade: R$ 1 trilhão. Impede integer overflow na multiplicação cambial.
 constexpr Centavos LIMITE_MAXIMO_CENTAVOS = 100000000000000LL;
 
-std::string formatarCentavos(Centavos valor) {
+inline std::string formatarCentavos(Centavos valor) {
     const bool negativo = valor < 0;
     const unsigned long long absoluto =
         negativo ? 0ULL - static_cast<unsigned long long>(valor) : static_cast<unsigned long long>(valor);
@@ -54,12 +57,12 @@ std::string formatarCentavos(Centavos valor) {
     return (negativo ? "-" : "") + reais + "," + sufixo;
 }
 
-std::string formatarMoeda(Centavos valor) {
+inline std::string formatarMoeda(Centavos valor) {
     return "R$ " + formatarCentavos(valor);
 }
 
 // Converte string ("1500000.50" ou "1500000,50") para centavos SEM passar por double.
-bool parseValorEmCentavos(const std::string& texto, Centavos& saida) {
+inline bool parseValorEmCentavos(const std::string& texto, Centavos& saida) {
     std::string s;
     for (char c : texto) {
         if (!std::isspace(static_cast<unsigned char>(c))) s += c;
@@ -108,7 +111,7 @@ inline std::string moedaParaTexto(Moeda m) {
 }
 
 // Taxa inteira em centésimos de real: 550 = R$ 5,50.
-int taxaCambioCentesimos(Moeda m) {
+inline int taxaCambioCentesimos(Moeda m) {
     switch (m) {
         case Moeda::USD: return 550;
         case Moeda::EUR: return 600;
@@ -117,13 +120,13 @@ int taxaCambioCentesimos(Moeda m) {
     return 100;
 }
 
-Centavos converterParaBRL(Centavos valorNativo, Moeda m) {
+inline Centavos converterParaBRL(Centavos valorNativo, Moeda m) {
     return (valorNativo * taxaCambioCentesimos(m) + 50) / 100;
 }
 
 enum class Jurisdicao { BRASIL_CVM, EUA_SEC, SUICA_FINMA, CAYMAN_OFFSHORE };
 
-std::string jurisdicaoParaTexto(Jurisdicao j) {
+inline std::string jurisdicaoParaTexto(Jurisdicao j) {
     switch (j) {
         case Jurisdicao::BRASIL_CVM:      return "Brasil (CVM / BACEN)";
         case Jurisdicao::EUA_SEC:         return "EUA (SEC / Fed)";
