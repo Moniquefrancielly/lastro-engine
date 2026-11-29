@@ -98,7 +98,7 @@ public:
 // 3. ENUMERAÇÕES DE CÂMBIO, MOEDAS E JURISDIÇÕES INTERNACIONAIS
 enum class Moeda { BRL, USD, EUR };
 
-std::string moedaParaTexto(Moeda m) {
+inline std::string moedaParaTexto(Moeda m) {
     switch (m) {
         case Moeda::BRL: return "BRL (Real Brasileiro)";
         case Moeda::USD: return "USD (Dólar Americano)";
